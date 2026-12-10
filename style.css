@@ -1,0 +1,291 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: #e8e8e8;
+    color: #222;
+    line-height: 1.4;
+}
+
+/* Print button */
+
+.toolbar {
+    text-align: center;
+    padding: 20px;
+}
+
+.toolbar button {
+    background: #10232f;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.toolbar button:hover {
+    background: #294b61;
+}
+
+/* Resume pages */
+
+.resume {
+    width: 210mm;
+    margin: 0 auto;
+}
+
+.page {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    margin-bottom: 20px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+
+.header {
+    background: #10212c;
+    color: white;
+    text-align: center;
+    padding: 52mm 12mm 12mm;
+}
+
+.header h1 {
+    font-size: 29px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.header h2 {
+    font-size: 19px;
+    font-weight: normal;
+    color: #d0d5da;
+    margin-bottom: 12px;
+}
+
+.contact {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 11px;
+    color: #d0d5da;
+}
+
+/* Main content */
+
+.content {
+    padding: 22px 18mm 45px;
+    flex: 1;
+}
+
+.section {
+    margin-bottom: 30px;
+}
+
+.section h3 {
+    background: #e8e8e8;
+    color: #202020;
+    text-align: center;
+    font-size: 15px;
+    padding: 5px;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.section p {
+    font-size: 12px;
+}
+
+/* Education */
+
+.education-row {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 12px;
+}
+
+.education-row strong {
+    font-size: 12px;
+}
+
+.education-row p {
+    font-size: 12px;
+}
+
+.date {
+    font-size: 11px;
+}
+
+/* Skills */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 35px;
+    row-gap: 12px;
+}
+
+.skill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+.dots {
+    display: inline-flex;
+    gap: 7px;
+}
+
+.dots span {
+    height: 8px;
+    width: 8px;
+    border-radius: 50%;
+    background: #d2d5d8;
+}
+
+.dots span.active {
+    background: #102b3a;
+}
+
+/* Certificates */
+
+.two-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.two-list p {
+    font-size: 12px;
+}
+
+/* Projects */
+
+.project {
+    margin-bottom: 22px;
+}
+
+.project strong {
+    font-size: 13px;
+}
+
+.project p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 3px;
+}
+
+/* Second page */
+
+.second-page {
+    padding-top: 18mm;
+}
+
+.page-two-content {
+    padding-top: 0;
+}
+
+/* Footer */
+
+.page-footer {
+    position: absolute;
+    bottom: 12mm;
+    left: 18mm;
+    right: 18mm;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #777;
+}
+
+/* Mobile view */
+
+@media screen and (max-width: 700px) {
+    .resume {
+        width: 100%;
+    }
+
+    .page {
+        width: 100%;
+        min-height: 297mm;
+        overflow: hidden;
+    }
+
+    .header {
+        padding: 35mm 15px 15mm;
+    }
+
+    .contact {
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .content {
+        padding: 22px 20px 60px;
+    }
+
+    .education-row {
+        grid-template-columns: 100px 1fr;
+    }
+
+    .page-footer {
+        left: 20px;
+        right: 20px;
+    }
+}
+
+/* A4 print settings */
+
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .toolbar {
+        display: none;
+    }
+
+    .resume {
+        width: 210mm;
+        margin: 0;
+    }
+
+    .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .page:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .header,
+    .section h3 {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
